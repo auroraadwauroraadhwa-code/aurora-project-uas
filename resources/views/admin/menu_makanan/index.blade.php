@@ -5,123 +5,172 @@
 <div class="container">
 
     @if(session('success'))
-        <div class="alert alert-success">
+        <div class="alert"
+             style="background-color:#DCE8D5;
+                    color:#4F6F52;
+                    border:none;
+                    border-radius:12px;">
             {{ session('success') }}
         </div>
     @endif
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Data Menu Makanan</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <a href="{{ route('menu-makanan.create') }}" class="btn btn-primary">
+        <h2 class="fw-bold" style="color:#4F6F52;">
+            Data Menu Makanan
+        </h2>
+
+        <a href="{{ route('menu-makanan.create') }}"
+           class="btn text-white"
+           style="background-color:#739072;
+                  border:none;
+                  border-radius:12px;">
+
             + Tambah Menu
+
         </a>
+
     </div>
 
-    <table class="table table-bordered table-hover align-middle">
+    <div class="card shadow"
+         style="border-radius:20px;
+                background-color:#FFFDF7;
+                border:none;">
 
-        <thead class="table-dark">
+        <div class="card-body">
 
-            <tr>
-                <th>No</th>
-                <th>Gambar</th>
-                <th>Kategori</th>
-                <th>Nama Menu</th>
-                <th>Kalori</th>
-                <th>Protein</th>
-                <th>Karbohidrat</th>
-                <th>Lemak</th>
-                <th>Aksi</th>
-            </tr>
+            <div class="table-responsive">
 
-        </thead>
+                <table class="table table-hover align-middle">
 
-        <tbody>
+                    <thead class="text-white"
+                           style="background-color:#4F6F52;">
 
-            @forelse($menu as $item)
+                        <tr>
+                            <th>No</th>
+                            <th>Gambar</th>
+                            <th>Kategori</th>
+                            <th>Nama Menu</th>
+                            <th>Kalori</th>
+                            <th>Protein</th>
+                            <th>Karbohidrat</th>
+                            <th>Lemak</th>
+                            <th>Aksi</th>
+                        </tr>
 
-            <tr>
+                    </thead>
 
-                <td>{{ $loop->iteration }}</td>
+                    <tbody>
 
-                <td width="120">
+                        @forelse($menu as $item)
 
-                    @if($item->gambar)
+                        <tr>
 
-                        <img src="{{ asset('storage/'.$item->gambar) }}"
-                             width="90"
-                             class="img-thumbnail">
+                            <td>{{ $loop->iteration }}</td>
 
-                    @else
+                            <td width="120">
 
-                        Tidak ada gambar
+                                @if($item->gambar)
 
-                    @endif
+                                    <img src="{{ asset('storage/'.$item->gambar) }}"
+                                         width="90"
+                                         class="img-thumbnail"
+                                         style="border-radius:12px;">
 
-                </td>
+                                @else
 
-                <td>{{ $item->kategori->nama_kategori }}</td>
+                                    <span class="text-muted">
+                                        Tidak ada gambar
+                                    </span>
 
-                <td>{{ $item->nama_menu }}</td>
+                                @endif
 
-                <td>{{ $item->kalori }} kkal</td>
+                            </td>
 
-                <td>{{ $item->protein }} g</td>
+                            <td>
+                                <span class="badge"
+                                      style="background-color:#739072;">
+                                    {{ $item->kategori->nama_kategori }}
+                                </span>
+                            </td>
 
-                <td>{{ $item->karbohidrat }} g</td>
+                            <td>
+                                <strong>{{ $item->nama_menu }}</strong>
+                            </td>
 
-                <td>{{ $item->lemak }} g</td>
+                            <td>{{ $item->kalori }} kkal</td>
 
-                <td width="180">
+                            <td>{{ $item->protein }} g</td>
 
-                    <a href="{{ route('menu-makanan.edit',$item->id) }}"
-                       class="btn btn-warning btn-sm">
+                            <td>{{ $item->karbohidrat }} g</td>
 
-                        Edit
+                            <td>{{ $item->lemak }} g</td>
 
-                    </a>
+                            <td width="180">
 
-                    <form
-                        action="{{ route('menu-makanan.destroy',$item->id) }}"
-                        method="POST"
-                        style="display:inline;">
+                                <a href="{{ route('menu-makanan.edit',$item->id) }}"
+                                   class="btn btn-sm"
+                                   style="background-color:#ECE3CE;
+                                          color:#4F6F52;
+                                          border:none;
+                                          border-radius:10px;">
 
-                        @csrf
-                        @method('DELETE')
+                                    Edit
 
-                        <button
-                            onclick="return confirm('Hapus menu ini?')"
-                            class="btn btn-danger btn-sm">
+                                </a>
 
-                            Hapus
+                                <form
+                                    action="{{ route('menu-makanan.destroy',$item->id) }}"
+                                    method="POST"
+                                    class="d-inline">
 
-                        </button>
+                                    @csrf
+                                    @method('DELETE')
 
-                    </form>
+                                    <button
+                                        onclick="return confirm('Hapus menu ini?')"
+                                        class="btn btn-sm text-white"
+                                        style="background-color:#A94442;
+                                               border:none;
+                                               border-radius:10px;">
 
-                </td>
+                                        Hapus
 
-            </tr>
+                                    </button>
 
-            @empty
+                                </form>
 
-            <tr>
+                            </td>
 
-                <td colspan="9" class="text-center">
+                        </tr>
 
-                    Belum ada data menu makanan.
+                        @empty
 
-                </td>
+                        <tr>
 
-            </tr>
+                            <td colspan="9" class="text-center">
 
-            @endforelse
+                                Belum ada data menu makanan.
 
-        </tbody>
+                            </td>
 
-    </table>
+                        </tr>
 
-    {{ $menu->links() }}
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="mt-3">
+                {{ $menu->links() }}
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

@@ -4,86 +4,139 @@
 
 <div class="container">
 
-    <div class="card">
+    <div class="card shadow"
+         style="border-radius:20px;
+                background-color:#FFFDF7;
+                border:none;">
 
-        <div class="card-header bg-primary text-white">
-            <h4>Tambah Program Diet</h4>
+        <div class="card-header text-white"
+             style="background-color:#4F6F52;
+                    border-radius:20px 20px 0 0;">
+
+            <h4 class="mb-0">Tambah Program Diet</h4>
+
         </div>
 
-        <div class="card-body">
+        <div class="card-body p-4">
 
             <form action="{{ route('program-diet.store') }}" method="POST">
 
                 @csrf
 
-                <div class="mb-3">
+                <div class="mb-4">
 
-                    <label class="form-label">Nama Program</label>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Nama Program
+                    </label>
 
                     <input
                         type="text"
                         name="nama_program"
                         class="form-control"
+                        style="border-radius:12px;"
                         required>
 
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
 
-                    <label class="form-label">Deskripsi</label>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Deskripsi
+                    </label>
 
                     <textarea
                         name="deskripsi"
                         rows="4"
-                        class="form-control"></textarea>
+                        class="form-control"
+                        style="border-radius:12px;"></textarea>
 
                 </div>
 
                 <hr>
 
-                <h5>Pilih Menu Makanan</h5>
+                <h5 class="mb-3"
+                    style="color:#4F6F52;">
+                    Pilih Menu Makanan
+                </h5>
 
-                @foreach($menu as $item)
+                <div class="row">
 
-                    <div class="form-check">
+                    @foreach($menu as $item)
 
-                        <input
-                            class="form-check-input"
-                            type="checkbox"
-                            name="menu_makanan[]"
-                            value="{{ $item->id }}"
-                            id="menu{{ $item->id }}">
+                        <div class="col-md-6 mb-3">
 
-                        <label
-                            class="form-check-label"
-                            for="menu{{ $item->id }}">
+                            <div class="card"
+                                 style="border-radius:15px;
+                                        background-color:#F8F5E9;
+                                        border:none;">
 
-                            {{ $item->nama_menu }}
-                            ({{ $item->kalori }} kkal)
+                                <div class="card-body">
 
-                        </label>
+                                    <div class="form-check">
 
-                    </div>
+                                        <input
+                                            class="form-check-input"
+                                            type="checkbox"
+                                            name="menu_makanan[]"
+                                            value="{{ $item->id }}"
+                                            id="menu{{ $item->id }}">
 
-                @endforeach
+                                        <label
+                                            class="form-check-label"
+                                            for="menu{{ $item->id }}">
 
-                <br>
+                                            <strong>
+                                                {{ $item->nama_menu }}
+                                            </strong>
 
-                <button
-                    type="submit"
-                    class="btn btn-success">
+                                            <br>
 
-                    Simpan
+                                            <small class="text-muted">
+                                                {{ $item->kalori }} kkal
+                                            </small>
 
-                </button>
+                                        </label>
 
-                <a
-                    href="{{ route('program-diet.index') }}"
-                    class="btn btn-secondary">
+                                    </div>
 
-                    Kembali
+                                </div>
 
-                </a>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+                <div class="mt-4">
+
+                    <button
+                        type="submit"
+                        class="btn text-white"
+                        style="background-color:#739072;
+                               border:none;
+                               border-radius:12px;">
+
+                        Simpan
+
+                    </button>
+
+                    <a
+                        href="{{ route('program-diet.index') }}"
+                        class="btn"
+                        style="background-color:#ECE3CE;
+                               color:#4F6F52;
+                               border:none;
+                               border-radius:12px;">
+
+                        Kembali
+
+                    </a>
+
+                </div>
 
             </form>
 

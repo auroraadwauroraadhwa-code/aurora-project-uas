@@ -34,6 +34,16 @@ class ProgramUserController extends Controller
         $user->save();
 
         return redirect()->route('user.dashboard')
-                ->with('success', 'Program diet berhasil dipilih.');
+                         ->with('success', 'Program diet berhasil dipilih.');
+    }
+
+    /**
+     * Menampilkan program yang dipilih user.
+     */
+    public function show()
+    {
+        $user = Auth::user();
+
+        return view('user.program-saya', compact('user'));
     }
 }

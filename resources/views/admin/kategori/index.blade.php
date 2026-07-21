@@ -4,87 +4,126 @@
 
 <div class="container">
 
-    <div class="d-flex justify-content-between mb-3">
-        <h3>Data Kategori Makanan</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <a href="{{ route('kategori.create') }}" class="btn btn-primary">
+        <h2 class="fw-bold" style="color:#4F6F52;">
+            Data Kategori Makanan
+        </h2>
+
+        <a href="{{ route('kategori.create') }}"
+           class="btn text-white"
+           style="background-color:#739072;
+                  border:none;
+                  border-radius:12px;">
+
             + Tambah Kategori
+
         </a>
+
     </div>
 
     @if(session('success'))
-        <div class="alert alert-success">
+        <div class="alert"
+             style="background-color:#DCE8D5;
+                    color:#4F6F52;
+                    border:none;
+                    border-radius:12px;">
             {{ session('success') }}
         </div>
     @endif
 
-    <table class="table table-bordered">
+    <div class="card shadow"
+         style="border-radius:20px;
+                background-color:#FFFDF7;
+                border:none;">
 
-        <thead class="table-dark">
+        <div class="card-body">
 
-            <tr>
-                <th>No</th>
-                <th>Nama Kategori</th>
-                <th width="200">Aksi</th>
-            </tr>
+            <table class="table table-hover align-middle">
 
-        </thead>
+                <thead class="text-white"
+                       style="background-color:#4F6F52;">
 
-        <tbody>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Kategori</th>
+                        <th width="220">Aksi</th>
+                    </tr>
 
-        @forelse($kategori as $item)
+                </thead>
 
-            <tr>
+                <tbody>
 
-                <td>{{ $loop->iteration }}</td>
+                @forelse($kategori as $item)
 
-                <td>{{ $item->nama_kategori }}</td>
+                    <tr>
 
-                <td>
+                        <td>{{ $loop->iteration }}</td>
 
-                    <a href="{{ route('kategori.edit',$item->id) }}"
-                        class="btn btn-warning btn-sm">
-                        Edit
-                    </a>
+                        <td>
+                            <strong>{{ $item->nama_kategori }}</strong>
+                        </td>
 
-                    <form action="{{ route('kategori.destroy',$item->id) }}"
-                        method="POST"
-                        style="display:inline">
+                        <td>
 
-                        @csrf
-                        @method('DELETE')
+                            <a href="{{ route('kategori.edit',$item->id) }}"
+                               class="btn btn-sm"
+                               style="background-color:#ECE3CE;
+                                      color:#4F6F52;
+                                      border:none;
+                                      border-radius:10px;">
 
-                        <button
-                            onclick="return confirm('Hapus kategori?')"
-                            class="btn btn-danger btn-sm">
+                                Edit
 
-                            Hapus
+                            </a>
 
-                        </button>
+                            <form action="{{ route('kategori.destroy',$item->id) }}"
+                                  method="POST"
+                                  class="d-inline">
 
-                    </form>
+                                @csrf
+                                @method('DELETE')
 
-                </td>
+                                <button
+                                    onclick="return confirm('Hapus kategori?')"
+                                    class="btn btn-sm text-white"
+                                    style="background-color:#A94442;
+                                           border:none;
+                                           border-radius:10px;">
 
-            </tr>
+                                    Hapus
 
-        @empty
+                                </button>
 
-            <tr>
+                            </form>
 
-                <td colspan="3" class="text-center">
-                    Tidak ada data.
-                </td>
+                        </td>
 
-            </tr>
+                    </tr>
 
-        @endforelse
+                @empty
 
-        </tbody>
+                    <tr>
 
-    </table>
+                        <td colspan="3" class="text-center">
+                            Tidak ada data kategori.
+                        </td>
 
-    {{ $kategori->links() }}
+                    </tr>
+
+                @endforelse
+
+                </tbody>
+
+            </table>
+
+            <div class="mt-3">
+                {{ $kategori->links() }}
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

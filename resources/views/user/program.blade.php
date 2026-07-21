@@ -4,15 +4,26 @@
 
 <div class="container">
 
-    <div class="card">
+    <h2 class="mb-4 fw-bold" style="color:#4F6F52;">
+        Pilih Program Diet
+    </h2>
 
-        <div class="card-header bg-success text-white">
+    <div class="card shadow"
+         style="border-radius:20px;
+                background-color:#FFFDF7;
+                border:none;">
 
-            <h3>Pilih Program Diet</h3>
+        <div class="card-header text-white"
+             style="background-color:#4F6F52;
+                    border-radius:20px 20px 0 0;">
+
+            <h4 class="mb-0">
+                Pilih Program Diet yang Sesuai
+            </h4>
 
         </div>
 
-        <div class="card-body">
+        <div class="card-body p-4">
 
             <form action="{{ route('pilih-program.store') }}" method="POST">
 
@@ -20,33 +31,44 @@
 
                 @foreach($program as $item)
 
-                    <div class="form-check border rounded p-3 mb-3">
+                    <div class="border p-3 mb-3"
+                         style="border-radius:15px;
+                                background-color:#F8F5E9;">
 
-                        <input
-                            class="form-check-input"
-                            type="radio"
-                            name="program_diet_id"
-                            value="{{ $item->id }}"
-                            id="program{{ $item->id }}"
-                            required>
+                        <div class="form-check">
 
-                        <label class="form-check-label ms-2" for="program{{ $item->id }}">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="program_diet_id"
+                                value="{{ $item->id }}"
+                                id="program{{ $item->id }}"
+                                required>
 
-                            <h5>{{ $item->nama_program }}</h5>
+                            <label class="form-check-label ms-2 w-100"
+                                   for="program{{ $item->id }}">
 
-                            <p class="text-muted mb-0">
+                                <h5 style="color:#4F6F52;">
+                                    {{ $item->nama_program }}
+                                </h5>
 
-                                {{ $item->deskripsi }}
+                                <p class="text-muted mb-0">
+                                    {{ $item->deskripsi }}
+                                </p>
 
-                            </p>
+                            </label>
 
-                        </label>
+                        </div>
 
                     </div>
 
                 @endforeach
 
-                <button type="submit" class="btn btn-success">
+                <button type="submit"
+                        class="btn text-white"
+                        style="background-color:#739072;
+                               border:none;
+                               border-radius:12px;">
 
                     Simpan Pilihan
 

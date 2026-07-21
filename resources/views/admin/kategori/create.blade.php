@@ -4,36 +4,66 @@
 
 <div class="container">
 
-    <h3>Tambah Kategori</h3>
+    <div class="card shadow"
+         style="border-radius:20px;
+                background-color:#FFFDF7;
+                border:none;">
 
-    <form action="{{ route('kategori.store') }}" method="POST">
+        <div class="card-header text-white"
+             style="background-color:#4F6F52;
+                    border-radius:20px 20px 0 0;">
 
-        @csrf
-
-        <div class="mb-3">
-
-            <label>Nama Kategori</label>
-
-            <input
-                type="text"
-                name="nama_kategori"
-                class="form-control"
-                required>
+            <h4 class="mb-0">Tambah Kategori Makanan</h4>
 
         </div>
 
-        <button class="btn btn-primary">
-            Simpan
-        </button>
+        <div class="card-body p-4">
 
-        <a href="{{ route('kategori.index') }}"
-            class="btn btn-secondary">
+            <form action="{{ route('kategori.store') }}" method="POST">
 
-            Kembali
+                @csrf
 
-        </a>
+                <div class="mb-4">
 
-    </form>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Nama Kategori
+                    </label>
+
+                    <input type="text"
+                           name="nama_kategori"
+                           class="form-control"
+                           style="border-radius:12px;"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn text-white"
+                        style="background-color:#739072;
+                               border:none;
+                               border-radius:12px;">
+
+                    Simpan
+
+                </button>
+
+                <a href="{{ route('kategori.index') }}"
+                   class="btn"
+                   style="background-color:#ECE3CE;
+                          color:#4F6F52;
+                          border:none;
+                          border-radius:12px;">
+
+                    Kembali
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </div>
 

@@ -4,13 +4,20 @@
 
 <div class="container">
 
-    <div class="card">
+    <div class="card shadow"
+         style="border-radius:20px;
+                background-color:#FFFDF7;
+                border:none;">
 
-        <div class="card-header bg-warning">
-            <h4>Edit Menu Makanan</h4>
+        <div class="card-header text-white"
+             style="background-color:#4F6F52;
+                    border-radius:20px 20px 0 0;">
+
+            <h4 class="mb-0">Edit Menu Makanan</h4>
+
         </div>
 
-        <div class="card-body">
+        <div class="card-body p-4">
 
             <form action="{{ route('menu-makanan.update', $menu->id) }}"
                   method="POST"
@@ -21,9 +28,15 @@
 
                 <div class="mb-3">
 
-                    <label class="form-label">Kategori</label>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Kategori
+                    </label>
 
-                    <select name="kategori_id" class="form-control" required>
+                    <select name="kategori_id"
+                            class="form-control"
+                            style="border-radius:12px;"
+                            required>
 
                         @foreach($kategori as $item)
 
@@ -42,114 +55,162 @@
 
                 <div class="mb-3">
 
-                    <label class="form-label">Nama Menu</label>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Nama Menu
+                    </label>
 
                     <input type="text"
                            name="nama_menu"
                            class="form-control"
+                           style="border-radius:12px;"
                            value="{{ $menu->nama_menu }}"
                            required>
 
                 </div>
 
-                <div class="mb-3">
+                <div class="row">
 
-                    <label class="form-label">Kalori</label>
+                    <div class="col-md-3 mb-3">
 
-                    <input type="number"
-                           name="kalori"
-                           class="form-control"
-                           value="{{ $menu->kalori }}"
-                           required>
+                        <label class="form-label fw-semibold"
+                               style="color:#4F6F52;">
+                            Kalori
+                        </label>
+
+                        <input type="number"
+                               name="kalori"
+                               class="form-control"
+                               style="border-radius:12px;"
+                               value="{{ $menu->kalori }}"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label fw-semibold"
+                               style="color:#4F6F52;">
+                            Protein (g)
+                        </label>
+
+                        <input type="number"
+                               step="0.01"
+                               name="protein"
+                               class="form-control"
+                               style="border-radius:12px;"
+                               value="{{ $menu->protein }}"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label fw-semibold"
+                               style="color:#4F6F52;">
+                            Karbohidrat (g)
+                        </label>
+
+                        <input type="number"
+                               step="0.01"
+                               name="karbohidrat"
+                               class="form-control"
+                               style="border-radius:12px;"
+                               value="{{ $menu->karbohidrat }}"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <label class="form-label fw-semibold"
+                               style="color:#4F6F52;">
+                            Lemak (g)
+                        </label>
+
+                        <input type="number"
+                               step="0.01"
+                               name="lemak"
+                               class="form-control"
+                               style="border-radius:12px;"
+                               value="{{ $menu->lemak }}"
+                               required>
+
+                    </div>
 
                 </div>
 
                 <div class="mb-3">
 
-                    <label class="form-label">Protein</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="protein"
-                           class="form-control"
-                           value="{{ $menu->protein }}"
-                           required>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">Karbohidrat</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="karbohidrat"
-                           class="form-control"
-                           value="{{ $menu->karbohidrat }}"
-                           required>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">Lemak</label>
-
-                    <input type="number"
-                           step="0.01"
-                           name="lemak"
-                           class="form-control"
-                           value="{{ $menu->lemak }}"
-                           required>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">Deskripsi</label>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Deskripsi
+                    </label>
 
                     <textarea name="deskripsi"
                               class="form-control"
-                              rows="4">{{ $menu->deskripsi }}</textarea>
+                              rows="4"
+                              style="border-radius:12px;">{{ $menu->deskripsi }}</textarea>
 
                 </div>
 
                 <div class="mb-3">
 
-                    <label class="form-label">Gambar Saat Ini</label><br>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Gambar Saat Ini
+                    </label>
+
+                    <br>
 
                     @if($menu->gambar)
 
                         <img src="{{ asset('storage/'.$menu->gambar) }}"
-                             width="150"
-                             class="img-thumbnail">
+                             width="180"
+                             class="img-thumbnail"
+                             style="border-radius:15px;">
 
                     @else
 
-                        <p>Tidak ada gambar.</p>
+                        <p class="text-muted">
+                            Tidak ada gambar.
+                        </p>
 
                     @endif
 
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
 
-                    <label class="form-label">Ganti Gambar</label>
+                    <label class="form-label fw-semibold"
+                           style="color:#4F6F52;">
+                        Ganti Gambar
+                    </label>
 
                     <input type="file"
                            name="gambar"
                            class="form-control"
+                           style="border-radius:12px;"
                            accept=".jpg,.jpeg,.png">
 
                 </div>
 
-                <button type="submit" class="btn btn-success">
+                <button type="submit"
+                        class="btn text-white"
+                        style="background-color:#739072;
+                               border:none;
+                               border-radius:12px;">
 
                     Update
 
                 </button>
 
                 <a href="{{ route('menu-makanan.index') }}"
-                   class="btn btn-secondary">
+                   class="btn"
+                   style="background-color:#ECE3CE;
+                          color:#4F6F52;
+                          border:none;
+                          border-radius:12px;">
 
                     Kembali
 

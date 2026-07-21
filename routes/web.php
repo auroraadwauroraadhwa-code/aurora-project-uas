@@ -3,13 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
-use App\Http\Controllers\HomeController;
-
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\KategoriMakananController;
 use App\Http\Controllers\Admin\MenuMakananController;
 use App\Http\Controllers\Admin\ProgramDietController;
 use App\Http\Controllers\User\ProgramUserController;
+use App\Http\Controllers\User\ProgressDietController;
+use App\Http\Controllers\User\ProfileController;
 
 use App\Http\Controllers\User\DashboardController as UserDashboard;
 
@@ -20,12 +20,18 @@ use App\Http\Controllers\User\DashboardController as UserDashboard;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/login');
 });
 
 Auth::routes();
 
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home', function () {
+    if (auth()->user()->role == 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect()->route('user.dashboard');
+})->middleware('auth')->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -62,5 +68,16 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('/pilih-program', [ProgramUserController::class, 'store'])
         ->name('pilih-program.store');
+
+    Route::resource('progress-diet', ProgressDietController::class);
+
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::get('/program-saya', [ProgramUserController::class, 'show'])
+    ->name('program-saya');
 
 });
